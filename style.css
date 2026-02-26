@@ -1,0 +1,344 @@
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#0b3d91,#123f8a,#0b3d91);
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+color:white;
+}
+
+
+
+/* LOADING */
+
+.loading-screen{
+position:fixed;
+width:100%;
+height:100%;
+background:#0b3d91;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.loader-heart{
+font-size:50px;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+
+
+/* COVER */
+
+.book-cover{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#1e66ff;
+padding:60px 80px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 40px 80px rgba(0,0,0,.8);
+cursor:pointer;
+display:none;
+}
+
+
+
+/* START */
+
+.start-screen{
+display:none;
+position:absolute;
+top:60%;
+left:50%;
+transform:translateX(-50%);
+background:#5fa8ff;
+padding:15px 25px;
+border-radius:12px;
+cursor:pointer;
+}
+
+
+
+/* MINI PLAYER */
+
+.mini-player{
+display:none;
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#e6f0ff;
+padding:10px;
+text-align:center;
+color:black;
+z-index:50;
+box-shadow:0 -10px 20px rgba(0,0,0,.3);
+}
+
+.song{
+background:#5fa8ff;
+padding:6px;
+margin:4px auto;
+border-radius:6px;
+cursor:pointer;
+width:200px;
+max-width:90%;
+}
+
+.song:hover{
+background:#7fbaff;
+}
+
+
+
+/* FLOWER */
+
+.flower-container{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.flower{
+position:absolute;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+
+
+/* BOOK */
+
+.book-container{
+display:none;
+width:92%;
+max-width:1100px;
+margin:80px auto;
+perspective:4000px;
+}
+
+.book{
+display:flex;
+position:relative;
+transform-style:preserve-3d;
+}
+
+
+
+/* SHADOW */
+
+.center-shadow{
+position:absolute;
+left:50%;
+width:80px;
+height:100%;
+background:radial-gradient(circle,rgba(0,0,0,.5),transparent 70%);
+transform:translateX(-50%);
+z-index:2;
+}
+
+
+
+/* PAGE */
+
+.page{
+width:50%;
+min-height:580px;
+background:linear-gradient(to bottom,#fffdf8,#f7f3ea);
+padding:45px;
+color:#222;
+transition:transform 1s;
+display:flex;
+flex-direction:column;
+justify-content:center;
+box-shadow:
+inset 0 0 30px rgba(0,0,0,.08),
+0 50px 90px rgba(0,0,0,.8);
+position:relative;
+}
+
+
+
+/* KERTAS EFFECT */
+
+.page::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+opacity:.15;
+pointer-events:none;
+}
+
+
+
+/* CURVE */
+
+.page-left{
+border-radius:30px 0 0 30px;
+transform-origin:right;
+}
+
+.page-right{
+border-radius:0 30px 30px 0;
+transform-origin:left;
+}
+
+
+
+/* FLIP */
+
+.book.flip-next .page-right{
+transform:rotateY(-180deg);
+}
+
+.book.flip-prev .page-left{
+transform:rotateY(180deg);
+}
+
+
+
+/* IMAGE LAYOUT */
+
+.page-left img{
+align-self:flex-start;
+}
+
+.page-right img{
+align-self:flex-end;
+}
+
+.page img{
+width:75%;
+max-height:340px;
+object-fit:cover;
+border-radius:18px;
+margin-bottom:30px;
+display:none;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+
+
+/* TEXT UPGRADE */
+
+.text{
+white-space:pre-line;
+line-height:2;
+font-size:18px;
+letter-spacing:.5px;
+min-height:160px;
+}
+
+.text::first-letter{
+font-size:32px;
+font-weight:600;
+color:#1e66ff;
+}
+
+
+
+/* BUTTON */
+
+.controls{
+text-align:center;
+margin-top:30px;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:12px;
+background:#5fa8ff;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.book{
+flex-direction:column;
+}
+
+.page{
+width:100%;
+border-radius:30px;
+min-height:auto;
+margin-bottom:30px;
+padding:30px 22px;
+}
+
+.center-shadow{
+display:none;
+}
+
+.page img{
+width:100%;
+align-self:center !important;
+max-height:260px;
+}
+
+.text{
+font-size:16px;
+line-height:1.9;
+}
+
+}
+
+
+/* ================= IMAGE VIEWER ================= */
+
+.image-viewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+overflow:hidden;
+cursor:grab;
+}
+
+.image-viewer img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+transition:transform .2s ease;
+touch-action:none;
+}
